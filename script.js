@@ -15,7 +15,7 @@ addEventListener('keydown',e=>{const k=e.key;
  if(k==='ArrowLeft'||k==='PageDown'||k===' ')nx();else if(k==='ArrowRight'||k==='PageUp')pv();
  else if(k==='Home')go(0);else if(k==='End')go(N-1);else if(k==='f'||k==='F')fs();});
 let x0=null,y0=0;addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
-addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0,v=e.changedTouches[0].clientY-y0;if(Math.abs(d)>60&&Math.abs(d)>Math.abs(v)*1.5)d<0?nx():pv();x0=null});
+addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0,v=e.changedTouches[0].clientY-y0;if(Math.abs(d)>70&&Math.abs(d)>Math.abs(v)*2.2)d<0?nx():pv();x0=null});
 // network (slide 4)
 const net=document.getElementById('net'),P=[[60,60],[180,30],[320,70],[120,150],[250,140],[60,220],[200,220],[340,200]],L=[[0,1],[1,2],[0,3],[1,4],[2,4],[3,4],[3,5],[4,6],[4,7],[5,6],[6,7],[2,7]];
 net.innerHTML=L.map(([a,b])=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('')+P.map((p,k)=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" style="animation-delay:${k*.3}s"/>`).join('');
@@ -45,13 +45,13 @@ let t0=null;const tmEl=document.getElementById('tm'),st=()=>{if(t0===null)t0=Dat
 setInterval(()=>{if(t0===null)return;const s=Math.floor((Date.now()-t0)/1000);tmEl.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
 tmEl.onclick=e=>{e.stopPropagation();t0=Date.now()};
 addEventListener('keydown',st);addEventListener('touchstart',st);
-document.addEventListener('click',e=>{if(e.target.closest('a,button,#ui,#notes'))return;st();nx()});
+document.addEventListener('click',e=>{if(matchMedia('(hover:none)').matches||e.target.closest('a,button,#ui,#notes'))return;st();nx()});
 const li=document.querySelector('.logo img');if(li){const mk=document.createElement('img');mk.className='mark';mk.src=li.src;mk.alt='';document.body.appendChild(mk)}
 const dot=document.createElement('div');dot.className='laser';document.body.appendChild(dot);
 let mt;const wake=()=>{document.body.classList.remove('idle');clearTimeout(mt);mt=setTimeout(()=>document.body.classList.add('idle'),2500)};
 addEventListener('mousemove',e=>{dot.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';wake()});wake();
 addEventListener('keydown',e=>{if(e.key==='l'||e.key==='L')document.body.classList.toggle('arrow')});
-document.addEventListener('contextmenu',e=>{e.preventDefault();pv()});
+document.addEventListener('contextmenu',e=>{if(matchMedia('(hover:none)').matches)return;e.preventDefault();pv()});
 let wl=0;addEventListener('wheel',e=>{const s=S[i];if(s.scrollHeight>s.clientHeight+4){if(e.deltaY>0&&s.scrollTop+s.clientHeight<s.scrollHeight-4)return;if(e.deltaY<0&&s.scrollTop>4)return}const n=Date.now();if(n-wl<700||Math.abs(e.deltaY)<20)return;wl=n;e.deltaY>0?nx():pv()},{passive:true});
 go(0);
 })();

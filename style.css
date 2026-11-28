@@ -212,3 +212,13 @@ body,button,.slide,blockquote{font-family:'VazirLocal','Vazirmatn',Tahoma,sans-s
 .slide::-webkit-scrollbar{width:6px}.slide::-webkit-scrollbar-thumb{background:rgba(214,181,109,.5);border-radius:3px}
 .desert,.vs{position:fixed}
 @media(max-width:800px){h1{font-size:clamp(1.5rem,6vw,2.4rem)!important}h2{font-size:clamp(1.3rem,5.4vw,2rem)}.s5 table{font-size:.85rem}.slide{padding:5vh 5vw 18vh}}
+/* ===== v11: phones (touch devices) ===== */
+@media (hover:none){
+#fx,#fx2,.light,.vg{display:none}
+.desert,.vs{position:absolute}
+.desert svg,.desert svg *{animation:none!important}
+.slide{transition:opacity .35s!important;transform:none!important}
+.card,.s3 li,.s6 li{transition:none!important}
+.card:hover,.s3 li:hover,.s6 li:hover{translate:none;box-shadow:none}
+.s3 li{backdrop-filter:none}
+}
