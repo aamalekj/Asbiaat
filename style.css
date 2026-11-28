@@ -222,3 +222,5 @@ body,button,.slide,blockquote{font-family:'VazirLocal','Vazirmatn',Tahoma,sans-s
 .card:hover,.s3 li:hover,.s6 li:hover{translate:none;box-shadow:none}
 .s3 li{backdrop-filter:none}
 }
+/* v12: meaning inside the verse box */
+.s6 .mn{display:block;font-size:.42em;line-height:2;color:var(--cr);margin-top:2.2vh;font-weight:500;text-shadow:none}
