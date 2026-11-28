@@ -2,7 +2,7 @@
 const S=[...document.querySelectorAll('.slide')],N=S.length,fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 let i=0;const notes=document.getElementById('notes');
 S.forEach(s=>{s.querySelectorAll('.st').forEach((e,k)=>e.style.setProperty('--i',k));s.querySelectorAll('tbody tr').forEach((r,k)=>r.style.setProperty('--i',k))});
-function go(n){i=Math.max(0,Math.min(N-1,n));S.forEach((s,k)=>{if(s.classList.contains('on')){s.classList.add('out');setTimeout(()=>s.classList.remove('out'),1000)}s.classList.remove('on')});void document.body.offsetWidth;S[i].classList.add('on');
+function go(n){i=Math.max(0,Math.min(N-1,n));S.forEach((s,k)=>{if(s.classList.contains('on')){s.classList.add('out');setTimeout(()=>s.classList.remove('out'),1000)}s.classList.remove('on')});void document.body.offsetWidth;S[i].classList.add('on');S[i].scrollTop=0;
  document.getElementById('num').textContent=fa(i+1)+' / '+fa(N);document.querySelector('#bar i').style.width=((i+1)/N*100)+'%';
  history.replaceState(null,'','#'+(i+1))}
 const nx=()=>go(i+1),pv=()=>go(i-1);
@@ -14,8 +14,8 @@ document.getElementById('fs').onclick=fs;
 addEventListener('keydown',e=>{const k=e.key;
  if(k==='ArrowLeft'||k==='PageDown'||k===' ')nx();else if(k==='ArrowRight'||k==='PageUp')pv();
  else if(k==='Home')go(0);else if(k==='End')go(N-1);else if(k==='f'||k==='F')fs();});
-let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);
-addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)d<0?nx():pv();x0=null});
+let x0=null,y0=0;addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0,v=e.changedTouches[0].clientY-y0;if(Math.abs(d)>60&&Math.abs(d)>Math.abs(v)*1.5)d<0?nx():pv();x0=null});
 // network (slide 4)
 const net=document.getElementById('net'),P=[[60,60],[180,30],[320,70],[120,150],[250,140],[60,220],[200,220],[340,200]],L=[[0,1],[1,2],[0,3],[1,4],[2,4],[3,4],[3,5],[4,6],[4,7],[5,6],[6,7],[2,7]];
 net.innerHTML=L.map(([a,b])=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('')+P.map((p,k)=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" style="animation-delay:${k*.3}s"/>`).join('');
@@ -26,7 +26,6 @@ for(let k=0;k<45;k++)pts.push({x:Math.random(),y:Math.random(),r:Math.random()*1
 (function f(){x.clearRect(0,0,W,H);pts.forEach(p=>{p.y-=p.v;if(p.y<0)p.y=1;x.fillStyle=`rgba(242,217,154,${p.a})`;x.beginPath();x.arc(p.x*W,p.y*H,p.r,0,7);x.fill()});requestAnimationFrame(f)})();
 document.querySelectorAll('h1,h2,.final').forEach(e=>{let k=0;e.innerHTML=e.textContent.split(' ').map(w=>`<span class="w" style="--d:${k++}">${w}</span>`).join(' ')});
 S.forEach(s=>s.querySelectorAll('li').forEach((l,k)=>l.style.setProperty('--k',k)));
-addEventListener('mousemove',e=>{document.body.style.setProperty('--mx',e.clientX/innerWidth-.5);document.body.style.setProperty('--my',e.clientY/innerHeight-.5)});
 const c2=document.createElement('canvas');c2.id='fx2';document.body.appendChild(c2);const y=c2.getContext('2d'),sp=[];
 function r2(){c2.width=innerWidth;c2.height=innerHeight}r2();addEventListener('resize',r2);
 function burst(){for(let k=0;k<0;k++){const a=Math.random()*6.28,v=Math.random()*6+1;sp.push({x:innerWidth/2,y:innerHeight/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1})}}
@@ -53,6 +52,6 @@ let mt;const wake=()=>{document.body.classList.remove('idle');clearTimeout(mt);m
 addEventListener('mousemove',e=>{dot.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';wake()});wake();
 addEventListener('keydown',e=>{if(e.key==='l'||e.key==='L')document.body.classList.toggle('arrow')});
 document.addEventListener('contextmenu',e=>{e.preventDefault();pv()});
-let wl=0;addEventListener('wheel',e=>{const n=Date.now();if(n-wl<700||Math.abs(e.deltaY)<20)return;wl=n;e.deltaY>0?nx():pv()},{passive:true});
+let wl=0;addEventListener('wheel',e=>{const s=S[i];if(s.scrollHeight>s.clientHeight+4){if(e.deltaY>0&&s.scrollTop+s.clientHeight<s.scrollHeight-4)return;if(e.deltaY<0&&s.scrollTop>4)return}const n=Date.now();if(n-wl<700||Math.abs(e.deltaY)<20)return;wl=n;e.deltaY>0?nx():pv()},{passive:true});
 go(0);
 })();
